@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" data-theme="Forest" data-snow="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog Website</title>
+<meta name="description" content="Stories on technology, lifestyle, fitness and travel.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="progress"></div>
+
+<header>
+  <a class="logo" href="#home" aria-label="Blog Website home">Blog<span> Website</span></a>
+
+  <nav class="top-nav" aria-label="Primary">
+    <a class="nav-btn" href="#home" data-nav="home"><span aria-hidden="true">⌂</span> Home</a>
+    <button class="nav-btn search-btn" type="button" data-open-search aria-label="Search stories">
+      <span aria-hidden="true">⌕</span> Search <kbd>Ctrl K</kbd>
+    </button>
+    <a class="nav-btn" href="#saved" data-nav="saved"><span aria-hidden="true">☆</span> Saved <b id="savedCount" class="nav-badge" hidden>0</b></a>
+  </nav>
+
+  <div class="header-actions">
+    <button id="profileBtn" class="icon-pill" type="button" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">◉</span><span id="profileLabel">Profile</span><span aria-hidden="true">▾</span></button>
+    <button id="settingsBtn" class="icon-pill" type="button" aria-label="Open settings"><span class="gear" aria-hidden="true">⚙</span><span class="settings-label">Settings</span></button>
+    <a class="btn btn-small write-top" href="#write">+ Write</a>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div>
+    <b class="foot-logo">Blog Website</b>
+    <span>Stories on technology, lifestyle, fitness and travel.</span>
+  </div>
+  <nav class="foot-nav" aria-label="Footer">
+    <a href="#home">⌂ Home</a>
+    <button type="button" data-open-search>⌕ Search</button>
+    <a href="#saved">☆ Saved</a>
+    <a href="#dash">◉ Profile</a>
+    <button type="button" data-open-settings>⚙ Settings</button>
+    <a href="#write">✎ Write a story</a>
+  </nav>
+</footer>
+
+<!-- Mobile floating bottom navigation -->
+<nav id="bottomNav" aria-label="Mobile">
+  <a href="#home" data-nav="home"><span aria-hidden="true">⌂</span><small>Home</small></a>
+  <button type="button" data-open-search><span aria-hidden="true">⌕</span><small>Search</small></button>
+  <a class="bottom-write" href="#write" data-nav="write" aria-label="Write a story"><span aria-hidden="true">+</span></a>
+  <a href="#saved" data-nav="saved"><span aria-hidden="true">☆</span><small>Saved</small><b id="savedBadge" class="bottom-badge" hidden>0</b></a>
+  <a href="#login" id="bottomProfile" data-nav="dash"><span aria-hidden="true">◉</span><small id="bottomProfileLabel">Login</small></a>
+</nav>
+
+<!-- Search overlay -->
+<div id="search" role="dialog" aria-modal="true" aria-label="Search stories">
+  <form id="searchForm" class="search-panel">
+    <div class="search-head">
+      <label for="q">Search stories</label>
+      <button type="button" class="icon-btn" data-close-search aria-label="Close search">✕</button>
+    </div>
+    <div class="search-row">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="q" name="q" type="search" placeholder="Search title, topic or writer..." autocomplete="off">
+      <button type="button" class="icon-btn" id="clearQ" aria-label="Clear search">✕</button>
+      <button class="btn" type="submit">Search</button>
+    </div>
+    <div class="chips" aria-label="Trending searches">
+      <span>Trending:</span>
+      <button type="button" data-term="ai tools">AI tools</button>
+      <button type="button" data-term="home lab">Home lab</button>
+      <button type="button" data-term="walking">Walking</button>
+      <button type="button" data-term="sleep">Sleep</button>
+      <button type="button" data-term="train">Train</button>
+      <button type="button" data-term="reading">Reading</button>
+    </div>
+    <div id="liveResults" aria-live="polite"></div>
+    <p class="search-hint">Press <kbd>Enter</kbd> for all results · <kbd>Esc</kbd> to close</p>
+  </form>
+</div>
+
+<!-- Profile panel: opens with the same morph + blur as Search -->
+<div id="profilePanel" class="overlay" role="dialog" aria-modal="true" aria-label="Profile">
+  <section class="dropdown profile-card" id="profileMenu"></section>
+</div>
+
+<!-- Write panel: anyone can upload a blog, with a banner image -->
+<div id="writePanel" class="overlay" role="dialog" aria-modal="true" aria-label="Write a story">
+  <section class="write-card">
+    <div class="search-head">
+      <h2 id="writeTitle">✎ Write a story</h2>
+      <button type="button" class="icon-btn" data-close-write aria-label="Close editor">✕</button>
+    </div>
+    <div id="writeBox"></div>
+  </section>
+</div>
+
+<!-- Settings: appearance (theme) lives here now -->
+<div id="settings" role="dialog" aria-modal="true" aria-label="Settings">
+  <section class="settings-panel">
+    <div class="search-head">
+      <h2>⚙ Settings</h2>
+      <button type="button" class="icon-btn" data-close-settings aria-label="Close settings">✕</button>
+    </div>
+
+    <h3>Appearance</h3>
+    <p class="settings-note">Choose how the website looks. Saved automatically.</p>
+    <div class="theme-grid">
+      <button type="button" class="theme-option" data-theme-option="Forest">
+        <span class="swatches"><i style="background:#f1f5f1"></i><i style="background:#17603f"></i><i style="background:#12261d"></i></span>
+        <b>Forest</b><small>Soft green light · default</small>
+      </button>
+      <button type="button" class="theme-option" data-theme-option="Paper">
+        <span class="swatches"><i style="background:#f7f7f5"></i><i style="background:#2340d9"></i><i style="background:#14151a"></i></span>
+        <b>Paper</b><small>Light and clean</small>
+      </button>
+      <button type="button" class="theme-option" data-theme-option="Midnight">
+        <span class="swatches"><i style="background:#0b132b"></i><i style="background:#e0b44c"></i><i style="background:#f0f2fa"></i></span>
+        <b>Midnight</b><small>Dark and premium</small>
+      </button>
+    </div>
+
+    <div class="snow-setting">
+      <div>
+        <b>❄ Snow effect</b>
+        <small>Few snowflakes falling + snow on the search bar</small>
+      </div>
+      <button type="button" class="switch on" id="snowToggle" role="switch" aria-checked="true" aria-label="Snow effect on or off"><span></span></button>
+    </div>
+
+    <h3>Animation</h3>
+    <div class="segmented">
+      <button type="button" data-motion-option="premium">✨ Premium smooth</button>
+      <button type="button" data-motion-option="reduced">Reduced</button>
+    </div>
+    <p class="settings-note">Premium uses GPU transform and opacity animation, so it runs at your screen refresh rate (60Hz / 90Hz / 120Hz / 144Hz).</p>
+
+    <h3>Reading text size</h3>
+    <div class="segmented">
+      <button type="button" data-textsize-option="normal">Normal</button>
+      <button type="button" data-textsize-option="large">Large</button>
+    </div>
+
+    <h3>Data</h3>
+    <button type="button" class="btn ghost btn-small" data-reset-demo>Reset my local data</button>
+    <p class="settings-note">Clears your profile, DP and saved stories from this browser. Blogs on the server are not deleted.</p>
+  </section>
+</div>
+
+<dialog id="sheet">
+  <p>Delete this permanently?</p>
+  <button class="btn ghost" id="no" type="button">Cancel</button>
+  <button class="btn" id="yes" type="button">Delete</button>
+</dialog>
+
+<div id="toast" role="status"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

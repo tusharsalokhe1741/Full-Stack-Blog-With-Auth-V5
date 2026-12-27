@@ -1,0 +1,40 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "categories": {
+      "$id": {
+        ".validate": "newData.hasChild('name') && newData.child('name').isString() && newData.child('name').val().length <= 60"
+      },
+      ".read": true,
+      ".write": true
+    },
+    "comments": {
+      "$id": {
+        ".validate": "newData.hasChildren(['postId', 'author', 'body', 'createdAt']) && newData.child('body').isString() && newData.child('body').val().length <= 2000 && newData.child('author').isString() && newData.child('author').val().length <= 80"
+      },
+      ".indexOn": [
+        "postId"
+      ],
+      ".read": true,
+      ".write": true
+    },
+    "posts": {
+      "$id": {
+        ".validate": "newData.hasChildren(['title', 'body', 'author', 'category', 'createdAt']) && newData.child('title').isString() && newData.child('title').val().length <= 180 && newData.child('body').isString() && newData.child('body').val().length <= 20000 && newData.child('author').isString() && newData.child('author').val().length <= 80 && (!newData.hasChild('img') || newData.child('img').val().length <= 900000)"
+      },
+      ".indexOn": [
+        "createdAt"
+      ],
+      ".read": true,
+      ".write": true
+    },
+    "profiles": {
+      "$id": {
+        ".validate": "newData.hasChild('name') && newData.child('name').isString() && newData.child('name').val().length <= 80"
+      },
+      ".read": true,
+      ".write": true
+    }
+  }
+}
